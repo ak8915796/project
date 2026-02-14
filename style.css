@@ -1,0 +1,991 @@
+/* ========================================
+   JioHotstar Premium Clone - Enhanced CSS
+   ======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #0f1014;
+    color: white;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* ========================================
+   Navigation - Glassmorphism Effect
+   ======================================== */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, rgba(20,20,20,0.95) 100%);
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #1f80e0 0%, #00d4ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.5px;
+    text-shadow: 0 0 20px rgba(31, 128, 224, 0.3);
+}
+
+/* Menu Styles */
+.menu {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+    z-index: 1000;
+}
+
+.menu li {
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    font-weight: 500;
+    color: #b3b3b3;
+    position: relative;
+    padding: 5px 0;
+}
+
+.menu li:hover,
+.menu li.active {
+    color: white;
+}
+
+.menu li::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #1f80e0, #00d4ff);
+    transition: width 0.3s ease;
+}
+
+.menu li:hover::after,
+.menu li.active::after {
+    width: 100%;
+}
+
+/* Subscribe Button */
+.subscribe-btn {
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #1f80e0 0%, #0a65c0 100%);
+    border: none;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.subscribe-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.subscribe-btn:hover::before {
+    left: 100%;
+}
+
+.subscribe-btn:hover {
+    background: linear-gradient(135deg, #0a65c0 0%, #1f80e0 100%);
+    box-shadow: 0 4px 15px rgba(31,128,224,0.4);
+    transform: translateY(-2px);
+}
+
+/* Mobile Menu Toggle */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+.menu-toggle span {
+    width: 25px;
+    height: 3px;
+    background: white;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+.menu-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -6px);
+}
+
+/* ========================================
+   Hero Section
+   ======================================== */
+.hero {
+    height: 90vh;
+    background: url('https://pbs.twimg.com/media/F2vv-OMboAAiYnp.jpg:large') center/cover no-repeat;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding-left: 60px;
+}
+
+.overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0.3) 100%),
+                linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 50%);
+}
+
+.hero-content {
+    position: relative;
+    max-width: 550px;
+    z-index: 10;
+}
+
+.hero-content h1 {
+    font-size: 52px;
+    font-weight: 800;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+    line-height: 1.1;
+    background: linear-gradient(135deg, #ffffff 0%, #b3b3b3 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-content p {
+    font-size: 18px;
+    color: #e0e0e0;
+    margin-bottom: 25px;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.8);
+}
+
+.watch-btn {
+    padding: 14px 35px;
+    background: linear-gradient(135deg, #1f80e0 0%, #0a65c0 100%);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+.watch-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.watch-btn:hover::before {
+    left: 100%;
+}
+
+.watch-btn:hover {
+    background: linear-gradient(135deg, #0a65c0 0%, #1f80e0 100%);
+    box-shadow: 0 4px 20px rgba(31,128,224,0.5);
+    transform: scale(1.05);
+}
+
+/* ========================================
+   Content Sections
+   ======================================== */
+.content-section {
+    padding: 60px 50px 40px 50px;
+}
+
+.content-section h2 {
+    margin-bottom: 25px;
+    font-size: 24px;
+    font-weight: 700;
+    color: #e0e0e0;
+    position: relative;
+    display: inline-block;
+}
+
+.content-section h2::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, #1f80e0, #00d4ff);
+    border-radius: 2px;
+}
+
+/* Card Container */
+.card-container {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 10px 5px;
+    scrollbar-width: thin;
+    scrollbar-color: #1f80e0 #1a1a1a;
+}
+
+/* Custom Scrollbar */
+.card-container::-webkit-scrollbar {
+    height: 8px;
+}
+
+.card-container::-webkit-scrollbar-track {
+    background: #1a1a1a;
+    border-radius: 10px;
+}
+
+.card-container::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #1f80e0, #0a65c0);
+    border-radius: 10px;
+}
+
+.card-container::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #00d4ff, #1f80e0);
+}
+
+/* Card Styles */
+.card {
+    min-width: 200px;
+    height: 280px;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.card:hover {
+    transform: scale(1.08) translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.5), 0 0 20px rgba(31,128,224,0.2);
+    z-index: 10;
+}
+
+.card:hover img {
+    transform: scale(1.1);
+}
+
+/* Card overlay on hover */
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1;
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+/* Play button on hover */
+.card::after {
+    content: '▶';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 50px;
+    height: 50px;
+    background: rgba(31,128,224,0.9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    transition: transform 0.3s ease;
+    z-index: 2;
+    box-shadow: 0 4px 15px rgba(31,128,224,0.5);
+}
+
+.card:hover::after {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* ========================================
+   Section Styles
+   ======================================== */
+.section {
+    padding: 30px 40px;
+}
+
+.section h2 {
+    margin-bottom: 15px;
+    font-size: 22px;
+    color: #e0e0e0;
+    position: relative;
+    display: inline-block;
+}
+
+.section h2::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, #1f80e0, #00d4ff);
+    border-radius: 2px;
+}
+
+.title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.title-row span {
+    color: #1f80e0;
+    cursor: pointer;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.title-row span:hover {
+    color: #00d4ff;
+}
+
+/* Row */
+.row {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 10px 5px;
+}
+
+.row::-webkit-scrollbar {
+    display: none;
+}
+
+/* Channel Cards */
+.channel-card {
+    min-width: 220px;
+    height: 120px;
+    background-color: #1c1f2b;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.channel-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.channel-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(31,128,224,0.3);
+}
+
+/* Movie Cards */
+.movie-card {
+    min-width: 180px;
+    height: 260px;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.movie-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.movie-card:hover {
+    transform: scale(1.08) translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.5), 0 0 20px rgba(31,128,224,0.2);
+    z-index: 10;
+}
+
+.movie-card:hover img {
+    transform: scale(1.1);
+}
+
+/* ========================================
+   Footer
+   ======================================== */
+.footer {
+    background: linear-gradient(180deg, #0b0c10 0%, #141414 100%);
+    padding: 50px 40px 20px;
+    color: #b0b3b8;
+    border-top: 1px solid #2a2a2a;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+    margin-bottom: 30px;
+}
+
+.footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 180px;
+}
+
+.footer-col h3 {
+    color: white;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.footer-col a {
+    text-decoration: none;
+    color: #b0b3b8;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.footer-col a:hover {
+    color: #1f80e0;
+    padding-left: 5px;
+}
+
+.language {
+    font-size: 14px;
+    color: #b0b3b8;
+}
+
+/* Social Icons */
+.social-icons {
+    display: flex;
+    gap: 15px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.social-icons i {
+    transition: all 0.3s ease;
+}
+
+.social-icons i:hover {
+    color: #1f80e0;
+    transform: translateY(-3px);
+}
+
+/* Store Buttons */
+.store-buttons {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+}
+
+.store-buttons img {
+    width: 140px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+}
+
+.store-buttons img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* Bottom Section */
+.footer-bottom {
+    border-top: 1px solid #222;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    font-size: 13px;
+}
+
+.legal-links a {
+    margin-right: 15px;
+    text-decoration: none;
+    color: #b0b3b8;
+    transition: color 0.3s ease;
+}
+
+.legal-links a:hover {
+    color: #1f80e0;
+}
+
+/* ========================================
+   Animations & Keyframes
+   ======================================== */
+
+/* Fade In Up Animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Pulse Animation for CTA */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* Glow Animation */
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(31,128,224,0.3);
+    }
+    50% {
+        box-shadow: 0 0 40px rgba(31,128,224,0.6);
+    }
+}
+
+/* Shimmer Effect */
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+/* Slide In from Right */
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Apply animations */
+.hero-content {
+    animation: fadeInUp 0.8s ease forwards, glow 3s ease-in-out infinite;
+}
+
+.card {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.card:nth-child(1) { animation-delay: 0.1s; }
+.card:nth-child(2) { animation-delay: 0.2s; }
+.card:nth-child(3) { animation-delay: 0.3s; }
+.card:nth-child(4) { animation-delay: 0.4s; }
+.card:nth-child(5) { animation-delay: 0.5s; }
+.card:nth-child(6) { animation-delay: 0.6s; }
+.card:nth-child(7) { animation-delay: 0.7s; }
+
+.movie-card {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.channel-card {
+    animation: fadeInUp 0.5s ease forwards;
+}
+
+/* ========================================
+   Responsive Design - Keyframes
+   ======================================== */
+
+/* Tablet Breakpoint (768px - 1024px) */
+@keyframes tabletSlide {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes tabletFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Phone Breakpoint (320px - 480px) */
+@keyframes phoneSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes phoneScaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ========================================
+   Media Queries
+   ======================================== */
+
+/* Tablet (768px - 1024px) */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .nav {
+        padding: 15px 30px;
+    }
+
+    .menu {
+        gap: 15px;
+    }
+
+    .hero {
+        padding-left: 40px;
+        height: 70vh;
+    }
+
+    .hero-content h1 {
+        font-size: 42px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+
+    .content-section {
+        padding: 40px 30px 30px 30px;
+    }
+
+    .content-section h2 {
+        font-size: 22px;
+    }
+
+    .card {
+        min-width: 160px;
+        height: 220px;
+    }
+
+    .movie-card {
+        min-width: 140px;
+        height: 200px;
+    }
+
+    .channel-card {
+        min-width: 160px;
+        height: 100px;
+    }
+
+    .section {
+        padding: 20px 30px;
+    }
+
+    .footer-container {
+        gap: 25px;
+    }
+
+    .footer-col {
+        min-width: 140px;
+    }
+
+    /* Tablet animations */
+    .hero-content {
+        animation: tabletSlide 0.6s ease forwards;
+    }
+
+    .card, .movie-card, .channel-card {
+        animation: tabletFadeIn 0.5s ease forwards;
+    }
+}
+
+/* Phone (320px - 480px) */
+@media (max-width: 480px) {
+    .nav {
+        padding: 12px 15px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        height: 100vh;
+        background: rgba(15, 16, 20, 0.98);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+        transition: right 0.3s ease;
+        backdrop-filter: blur(10px);
+    }
+
+    .menu.active {
+        right: 0;
+    }
+
+    .menu li {
+        font-size: 18px;
+    }
+
+    .subscribe-btn {
+        display: none;
+    }
+
+    .hero {
+        padding-left: 20px;
+        padding-right: 20px;
+        height: 60vh;
+        align-items: flex-end;
+        padding-bottom: 80px;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .hero-content h1 {
+        font-size: 28px;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+
+    .watch-btn {
+        padding: 12px 25px;
+        font-size: 14px;
+    }
+
+    .content-section {
+        padding: 30px 15px 20px 15px;
+    }
+
+    .content-section h2 {
+        font-size: 18px;
+    }
+
+    .card {
+        min-width: 120px;
+        height: 170px;
+    }
+
+    .card::after {
+        width: 35px;
+        height: 35px;
+        font-size: 14px;
+    }
+
+    .section {
+        padding: 20px 15px;
+    }
+
+    .section h2 {
+        font-size: 18px;
+    }
+
+    .movie-card {
+        min-width: 100px;
+        height: 150px;
+    }
+
+    .channel-card {
+        min-width: 120px;
+        height: 80px;
+    }
+
+    .title-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .footer {
+        padding: 30px 15px 15px;
+    }
+
+    .footer-container {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .footer-col {
+        min-width: 100%;
+    }
+
+    .social-icons {
+        justify-content: flex-start;
+    }
+
+    .store-buttons {
+        flex-direction: column;
+    }
+
+    .store-buttons img {
+        width: 120px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .legal-links {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .legal-links a {
+        margin-right: 0;
+    }
+
+    /* Phone animations */
+    .hero-content {
+        animation: phoneSlideUp 0.5s ease forwards;
+    }
+
+    .card, .movie-card, .channel-card {
+        animation: phoneScaleIn 0.4s ease forwards;
+    }
+
+    .card:nth-child(n) { animation-delay: 0.05s; }
+}
+
+/* Large Desktop (1400px+) */
+@media (min-width: 1400px) {
+    .nav {
+        padding: 20px 80px;
+    }
+
+    .hero {
+        height: 85vh;
+    }
+
+    .hero-content h1 {
+        font-size: 64px;
+    }
+
+    .hero-content p {
+        font-size: 22px;
+    }
+
+    .content-section {
+        padding: 80px 80px 50px 80px;
+    }
+
+    .card {
+        min-width: 240px;
+        height: 340px;
+    }
+
+    .movie-card {
+        min-width: 200px;
+        height: 300px;
+    }
+}
+
+/* Print styles */
+@media print {
+    .nav, .hero, .card-container, .row, .footer {
+        display: none;
+    }
+
+    body {
+        background: white;
+        color: black;
+    }
+}
